@@ -13,189 +13,158 @@ $domainTitle = ucwords(str_replace('-', ' ', $domainSlug));
 ?>
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <?= $domainTitle ?> — Экспертный консалтинг и стратегии роста
-    </title>
-<link rel="icon"
-    href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23635BFF;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%230A2540;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 16H9L12 6L18 26L21 16H28' stroke='url(%23grad)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='16' r='3' fill='%23635BFF' /%3E%3C/svg%3E"
-    type="image/svg+xml">
-
+    <title><?= $domainTitle ?> — Образовательная платформа нового поколения</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='25' y='25' width='50' height='50' fill='%23F5C518' rx='5' transform='rotate(45 50 50)'/%3E%3C/svg%3E">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Manrope:wght@500;800&display=swap"
-        rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
     <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <header class="header">
         <div class="container header__container">
             <a href="./#hero" class="logo">
-                <span class="logo__icon"></span>
-                <span class="logo__text">
-                    <?= $domainTitle ?>
-                </span>
+                <span class="logo__dot"></span>
+                <span class="logo__text"><?= $domainTitle ?></span>
             </a>
-
-            <nav class="nav">
+            
+            <nav class="nav" id="menu">
                 <ul class="nav__list">
                     <li><a href="./#hero" class="nav__link">Главная</a></li>
-                    <li><a href="./#strategies" class="nav__link">Стратегии</a></li>
-                    <li><a href="./#expertise" class="nav__link">Экспертиза</a></li>
-                    <li><a href="./#insights" class="nav__link">Инсайты</a></li>
-                    <li><a href="./#reviews" class="nav__link">Отзывы</a></li>
+                    <li><a href="./#tech" class="nav__link">Технологии</a></li>
+                    <li><a href="./#programs" class="nav__link">Программы</a></li>
+                    <li><a href="./#about" class="nav__link">О платформе</a></li>
+                    <li><a href="./#faq" class="nav__link">FAQ</a></li>
                 </ul>
             </nav>
 
-            <a href="./#contact" class="btn btn--outline header__cta">Связаться</a>
+            <a href="./#contact" class="btn btn--header">
+                <span>Связаться</span>
+                <i data-lucide="arrow-up-right"></i>
+            </a>
 
-            <button class="burger" aria-label="Menu">
+            <button class="burger" id="burger" aria-label="Open menu">
+                <span></span>
                 <span></span>
             </button>
         </div>
     </header>
-
-<main>
+    <main class="legal-page">
     <section class="pages">
         <div class="container">
-            <h1>Политика возврата средств</h1>
+            <div class="hero__badge" data-aos="fade-down">Payment & Refunds</div>
+            <h1 data-aos="fade-right">Политика <span class="text-highlight">возврата средств</span></h1>
             
-            <h2>Условия для оформления возврата</h2>
-            <p>
-                Вы можете претендовать на полный или частичный возврат средств в
-                следующих ситуациях:
-            </p>
-            <ul>
-                <li>
-                    <strong>Несоответствие программы описанию:</strong> Если содержание
-                    предоставленной консультации или экспертного материала существенно отличается от программы,
-                    заявленной на сайте <strong><?= $domainTitle ?></strong> на момент покупки.
-                </li>
-                <li>
-                    <strong>Технические неисправности с нашей стороны:</strong> При
-                    возникновении критических технических проблем на платформе
-                    <strong><?= $fullDomain ?></strong>, которые делают доступ к материалам или сессиям невозможным и не были
-                    устранены нашей командой в разумные сроки.
-                </li>
-                <li>
-                    <strong>Отказ в течение «периода охлаждения»:</strong> Если вы
-                    решили отказаться от участия в программе в течение 14 (четырнадцати) календарных
-                    дней с момента оплаты, при условии, что вы еще не получили доступ
-                    к значительному объему материалов (см. раздел «Исключения»).
-                </li>
-            </ul>
+            <div class="legal-content" data-aos="fade-up">
+                <div class="policy-hero-card refund-accent">
+                    <p>
+                        Мы стремимся к максимальной прозрачности во взаимоотношениях с нашими клиентами. 
+                        В <strong><?= $domainTitle ?></strong> предусмотрена четкая процедура возврата средств, 
+                        основанная на качестве предоставляемых услуг и защите прав потребителей в Великобритании.
+                    </p>
+                </div>
 
-            <h2>Процедура запроса на возврат</h2>
-            <p>
-                Чтобы инициировать процедуру возврата на платформе <strong><?= $domainTitle ?></strong>, пожалуйста, выполните
-                следующие шаги:
-            </p>
-            <ol class="custom-list">
-                <li>
-                    Составьте письмо и отправьте его на наш официальный email:
-                    <a href="mailto:hello@<?= $fullDomain ?>">hello@<?= $fullDomain ?></a>.
-                </li>
-                <li>
-                    В теме письма обязательно укажите: «Запрос на возврат средств».
-                </li>
-                <li>
-                    В теле письма предоставьте полную информацию: ваше имя и фамилию,
-                    email, который использовался при регистрации, и точное название выбранной программы.
-                </li>
-                <li>
-                    Четко и подробно опишите причину, по которой вы запрашиваете
-                    возврат, со ссылкой на один из пунктов наших условий.
-                </li>
-                <li>
-                    После получения письма наша служба поддержки рассмотрит ваш запрос
-                    и свяжется с вами для предоставления дальнейших инструкций в течение 3-х рабочих дней.
-                </li>
-            </ol>
+                <h2>Условия для оформления возврата</h2>
+                <div class="refund-grid">
+                    <div class="refund-card">
+                        <div class="refund-card__icon"><i data-lucide="scroll-text"></i></div>
+                        <h3>Несоответствие программе</h3>
+                        <p>Если содержание материалов существенно отличается от заявленного на платформе <strong><?= $domainTitle ?></strong>.</p>
+                    </div>
+                    <div class="refund-card">
+                        <div class="refund-card__icon"><i data-lucide="settings"></i></div>
+                        <h3>Технические проблемы</h3>
+                        <p>Критические ошибки на <strong><?= $fullDomain ?></strong>, которые не были устранены нашей поддержкой в течение 72 часов.</p>
+                    </div>
+                    <div class="refund-card">
+                        <div class="refund-card__icon"><i data-lucide="timer"></i></div>
+                        <h3>Период охлаждения</h3>
+                        <p>Право на отказ в течение 14 дней с момента оплаты согласно законодательству Англии (при условии минимального освоения контента).</p>
+                    </div>
+                </div>
 
-            <h2>Сроки и способ возврата</h2>
-            <p>
-                После одобрения вашего запроса, возврат денежных средств будет
-                произведен в течение 7–14 рабочих дней. Средства будут возвращены
-                тем же способом, которым была совершена оплата. Обратите внимание, что фактический срок зачисления
-                может зависеть от регламента работы вашего банка или платежной системы в <strong>Германии</strong> или стране вашего пребывания.
-            </p>
+                <div class="procedure-block">
+                    <h2>Процедура запроса на возврат</h2>
+                    <p>Чтобы инициировать процедуру на платформе <strong><?= $domainTitle ?></strong>, выполните следующие шаги:</p>
+                    <div class="steps-mini">
+                        <div class="step-mini"><span class="step-num">1</span> Письмо на <a href="mailto:support@<?= $fullDomain ?>">support@<?= $fullDomain ?></a></div>
+                        <div class="step-mini"><span class="step-num">2</span> Тема: «Запрос на возврат средств — <?= $domainTitle ?>»</div>
+                        <div class="step-mini"><span class="step-num">3</span> Данные: ФИО, Email, Номер транзакции</div>
+                        <div class="step-mini"><span class="step-num">4</span> Описание: Подробная причина запроса</div>
+                    </div>
+                </div>
 
-            <h2>Исключения и ограничения</h2>
-            <p>Возврат средств не может быть осуществлен, если:</p>
-            <ul>
-                <li>
-                    Запрос подан по истечении 14 календарных дней с момента оплаты.
-                </li>
-                <li>
-                    Вы уже изучили, просмотрели или скачали более 50% материалов программы, независимо
-                    от времени, прошедшего с момента покупки.
-                </li>
-                <li>
-                    Причиной невозможности пройти обучение являются технические
-                    проблемы на стороне пользователя (например, проблемы с интернет-соединением или ПО).
-                </li>
-                <li>
-                    Были нарушены другие условия Пользовательского соглашения <strong><?= $domainTitle ?></strong> с вашей
-                    стороны.
-                </li>
-            </ul>
+                <h2>Сроки и способ возврата</h2>
+                <p>
+                    После одобрения вашего запроса, возврат денежных средств будет
+                    произведен в течение <strong>7–14 рабочих дней</strong>. Средства возвращаются
+                    тем же способом, которым была совершена оплата. Обратите внимание, что фактический срок зачисления
+                    зависит от регламента вашего банка в Великобритании или стране вашего пребывания.
+                </p>
 
-            <h2>Изменения в политике</h2>
-            <p>
-                <strong><?= $domainTitle ?></strong> оставляет за собой право вносить изменения в настоящую
-                Политику возврата. Актуальная версия всегда доступна на этой
-                странице <strong><?= $fullDomain ?></strong>.
-            </p>
+                <div class="warning-block">
+                    <div class="warning-block__header">
+                        <i data-lucide="shield-alert"></i>
+                        <h2>Исключения и ограничения</h2>
+                    </div>
+                    <ul class="legal-list">
+                        <li>Запрос подан по истечении 14 календарных дней с момента совершения покупки.</li>
+                        <li>Вы уже изучили или скачали более 40% материалов программы обучения.</li>
+                        <li>Технические сложности на стороне пользователя (устаревшее ПО, нестабильный интернет).</li>
+                        <li>Нарушение правил использования платформы <strong><?= $domainTitle ?></strong>.</li>
+                    </ul>
+                </div>
 
-            <h2>Свяжитесь с нами</h2>
-            <p>
-                По всем вопросам, связанным с возвратом средств или условиями
-                консультаций, пожалуйста, обращайтесь в нашу службу поддержки:
-                <br><br>
-                Email: <a href="mailto:hello@<?= $fullDomain ?>">hello@<?= $fullDomain ?></a><br>
-                Телефон: <a href="tel:+390697639457">+390697639457</a>
-            </p>
+                <div class="contact-info-block">
+                    <h2>Свяжитесь с нами</h2>
+                    <p>По всем вопросам, связанным с транзакциями и возвратами, обращайтесь в финансовый отдел:</p>
+                    <ul class="contact-data">
+                        <li><strong>Email:</strong> <a href="mailto:support@<?= $fullDomain ?>">support@<?= $fullDomain ?></a></li>
+                        <li><strong>Адрес:</strong> 15-17 Christopher St, London EC2A 2BS, UK</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </section>
 </main>
 
-
-
-
-     <footer class="footer">
+    <footer class="footer">
         <div class="container footer__grid">
             <div class="footer__col">
-                <a href="./#hero" class="logo footer__logo">
-                    <span class="logo__icon"></span>
-                    <span class="logo__text">
-                        <?= $domainTitle ?>
-                    </span>
+                <a href="./#hero" class="logo logo--footer">
+                    <span class="logo__dot"></span>
+                    <span class="logo__text"><?= $domainTitle ?></span>
                 </a>
-                <p class="footer__description">Технологии нового поколения для вашего бизнеса. Переосмыслите подход к
-                    развитию вместе с экспертной поддержкой.</p>
+                <p class="footer__description">
+                    Инновационная технология обучения, открывающая новые горизонты для вашего профессионального роста в цифровой среде.
+                </p>
             </div>
 
             <div class="footer__col">
                 <h4 class="footer__title">Навигация</h4>
-                <ul class="footer__links">
+                <ul class="footer__list">
                     <li><a href="./#hero">Главная</a></li>
-                    <li><a href="./#strategies">Стратегии</a></li>
-                    <li><a href="./#expertise">Экспертиза</a></li>
-                    <li><a href="./#insights">Инсайты</a></li>
+                    <li><a href="./#tech">Технологии</a></li>
+                    <li><a href="./#programs">Программы</a></li>
+                    <li><a href="./#about">О платформе</a></li>
                 </ul>
             </div>
 
             <div class="footer__col">
-                <h4 class="footer__title">Документы</h4>
-                <ul class="footer__links">
+                <h4 class="footer__title">Документация</h4>
+                <ul class="footer__list">
                     <li><a href="./privacy.php">Privacy Policy</a></li>
                     <li><a href="./cookies.php">Cookie Policy</a></li>
                     <li><a href="./terms.php">Terms of Service</a></li>
@@ -208,46 +177,41 @@ $domainTitle = ucwords(str_replace('-', ' ', $domainSlug));
 
             <div class="footer__col">
                 <h4 class="footer__title">Контакты</h4>
-                <ul class="footer__contact">
-                    <li><i data-lucide="phone" class="icon-sm"></i> +390697639457</li>
-                    <li><i data-lucide="mail" class="icon-sm"></i> hello@
-                        <?= $fullDomain ?>
+                <ul class="footer__contacts">
+                    <li>
+                        <i data-lucide="phone"></i>
+                        <a href="tel:+442063873406">+44 20 6387 3406</a>
                     </li>
-                    <li><i data-lucide="map-pin" class="icon-sm"></i> Kurfürstendamm 21, 10719 Berlin, Germany</li>
+                    <li>
+                        <i data-lucide="mail"></i>
+                        <a href="mailto:hello@<?= $fullDomain ?>">hello@<?= $fullDomain ?></a>
+                    </li>
+                    <li>
+                        <i data-lucide="map-pin"></i>
+                        <span>15-17 Christopher St, London EC2A 2BS, UK</span>
+                    </li>
                 </ul>
             </div>
         </div>
+        
         <div class="container footer__bottom">
-            <p>&copy; 2026
-                <?= $domainTitle ?>. Все права защищены. Предложение активно только в странах ЕС.
-            </p>
+            <p>&copy; <?= date('Y') ?> <?= $domainTitle ?>. Все права защищены. Платформа года в Европе.</p>
         </div>
     </footer>
-<div class="mobile-menu">
-    <button class="mobile-menu__close"><i data-lucide="x"></i></button>
-    <ul class="mobile-menu__list">
-        <li><a href="./#hero" class="mobile-menu__link">Главная</a></li>
-        <li><a href="./#strategies" class="mobile-menu__link">Стратегии</a></li>
-        <li><a href="./#expertise" class="mobile-menu__link">Экспертиза</a></li>
-        <li><a href="./#insights" class="mobile-menu__link">Инсайты</a></li>
-        <li><a href="./#reviews" class="mobile-menu__link">Отзывы</a></li>
-        <li><a href="./#contact" class="btn btn--primary">Связаться</a></li>
-    </ul>
-</div>
-
-<div id="cookie-popup" class="cookie-popup">
-    <div class="cookie-popup__content">
-        <p>Этот сайт использует cookies для улучшения работы. Подробнее — в нашей <a href="./cookies.php">Cookie
-                политике</a>.</p>
-        <button id="cookie-accept" class="btn btn--accent-sm">Принять</button>
+    <div class="cookie-popup" id="cookiePopup">
+        <div class="cookie-popup__content">
+            <i data-lucide="cookie"></i>
+            <p>Этот сайт использует cookies для улучшения работы. Подробнее — в нашей <a href="./cookies.php">Cookie политике</a>.</p>
+            <div class="cookie-popup__actions">
+                <button class="btn btn--header btn--small" id="acceptCookies">Принять</button>
+            </div>
+        </div>
     </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script type="module" src="script.js"></script>    
- 
-    
-</body>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
 
+</body>
 </html>
